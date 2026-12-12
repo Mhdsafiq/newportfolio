@@ -77,11 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mohammed Safiq — Software Engineer · AI/ML & Full-Stack" },
-      { name: "description", content: "Portfolio of Mohammed Safiq — Software Engineer specializing in Java/Spring Boot, Node.js, React, and AI/ML. Building production-grade backends, full-stack apps, and computer-vision systems." },
+      { title: "Mohammed Safiq — AI/ML Engineer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Mohammed Safiq, a 2026 AI and Machine Learning graduate building Generative AI, agentic AI, computer vision, customer-support and private RAG applications.",
+      },
       { name: "author", content: "Mohammed Safiq" },
-      { property: "og:title", content: "Mohammed Safiq — Software Engineer" },
-      { property: "og:description", content: "AI/ML & Full-Stack developer. Backend, microservices, computer vision, and modern web." },
+      { property: "og:title", content: "Mohammed Safiq — AI/ML Engineer" },
+      {
+        property: "og:description",
+        content:
+          "AI/ML and Generative AI projects, agentic workflows, computer vision, assistive technology and document understanding.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -89,7 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -117,7 +128,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );
