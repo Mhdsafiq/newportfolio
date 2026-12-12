@@ -35,7 +35,7 @@ const SKILLS: { group: string; items: string[]; description: string }[] = [
   {
     group: "AI & Machine Learning",
     description: "Machine learning fundamentals, deep learning and computer vision.",
-    items: ["Machine Learning", "Deep Learning", "Neural Networks", "TensorFlow", "Computer Vision", "OpenCV", "Model Evaluation"],
+    items: ["Machine Learning", "Deep Learning", "Neural Networks", "TensorFlow", "PyTorch", "scikit-learn", "Computer Vision", "OpenCV", "Model Evaluation"],
   },
   {
     group: "Data & Integration",
@@ -67,7 +67,7 @@ const FEATURED_PROJECTS: Project[] = [
     category: "Computer Vision · Assistive Technology",
     description: "A camera-based assistive system that identifies nearby everyday objects and gives spoken guidance. It combines object detection, text reading and voice interaction to help users understand their surroundings.",
     impact: "Presented as an assistive wearable prototype. The project received Second Prize at InnoGen 2K25 and was exhibited at SRISHTI 2025.",
-    technologies: ["Python", "Computer Vision", "Machine Learning", "OpenCV", "YOLOv10", "EasyOCR", "Google Speech Recognition", "pyttsx3"],
+    technologies: ["Python", "Computer Vision", "Machine Learning", "TensorFlow", "PyTorch", "scikit-learn", "OpenCV", "YOLOv10", "EasyOCR", "Google Speech Recognition", "pyttsx3"],
     code: "https://github.com/Mhdsafiq/blind-people",
     featured: true,
   },
