@@ -8,6 +8,13 @@ import srishtiCertificate from "@/assets/blind-srishti-2025-certificate.webp";
 import srishtiExhibition from "@/assets/blind-srishti-2025-exhibition.webp";
 import projectRecognition from "@/assets/blind-project-recognition.webp";
 import wearablePrototype from "@/assets/blind-assistive-wearable-prototype.webp";
+import customerSupport01 from "@/assets/customer-support-01-damage-and-return-records.webp";
+import customerSupport02 from "@/assets/customer-support-02-ticket-escalation-workspace.webp";
+import customerSupport03 from "@/assets/customer-support-03-admin-analytics-dashboard.webp";
+import customerSupport04 from "@/assets/customer-support-04-ticket-response-and-history.webp";
+import customerSupport05 from "@/assets/customer-support-05-long-term-memory-dashboard.webp";
+import customerSupport06 from "@/assets/customer-support-06-chat-escalation-response.webp";
+import ragScreenshot from "@/assets/rag-private-document-assistant.webp";
 
 export const Route = createFileRoute("/")({ component: Portfolio });
 
@@ -49,6 +56,13 @@ const SKILLS: { group: string; items: string[]; description: string }[] = [
   },
 ];
 
+type ProjectGalleryImage = {
+  src: string;
+  alt: string;
+  title: string;
+  detail: string;
+};
+
 type Project = {
   title: string;
   category: string;
@@ -59,7 +73,58 @@ type Project = {
   extraCode?: string;
   live?: string;
   featured?: boolean;
+  galleryTitle?: string;
+  galleryDescription?: string;
+  gallery?: ProjectGalleryImage[];
 };
+
+const CUSTOMER_SUPPORT_GALLERY: ProjectGalleryImage[] = [
+  {
+    src: customerSupport01,
+    alt: "ShopEase admin page showing customer damage reports and return requests",
+    title: "Damage Reports & Return Requests",
+    detail: "Admin tables showing customer damage reports and return request records.",
+  },
+  {
+    src: customerSupport02,
+    alt: "ShopEase support ticket status summary and ticket resolution workspace",
+    title: "Support Ticket & Escalation Management",
+    detail: "Ticket status summary, status filters, priorities and the ticket resolution workspace.",
+  },
+  {
+    src: customerSupport03,
+    alt: "ShopEase admin analytics dashboard with customer, order, return and ticket metrics",
+    title: "ShopEase Admin Dashboard",
+    detail: "Operational counts and charts for customers, orders, returns, damage reports and support tickets.",
+  },
+  {
+    src: customerSupport04,
+    alt: "Customer support response and customer record history",
+    title: "Ticket Response & Customer Record History",
+    detail: "A support resolution response alongside order, complaint, ticket and return history.",
+  },
+  {
+    src: customerSupport05,
+    alt: "My AI Memory dashboard with short-term and long-term customer memory",
+    title: "My AI Memory Dashboard",
+    detail: "Customer-isolated short-term and cross-session long-term memory with saved customer facts.",
+  },
+  {
+    src: customerSupport06,
+    alt: "Customer chat showing a wrong-item complaint escalated to human support",
+    title: "Customer Chat & Human Escalation",
+    detail: "Assistant response to a wrong-item complaint with a high-priority ticket escalated to human support.",
+  },
+];
+
+const RAG_GALLERY: ProjectGalleryImage[] = [
+  {
+    src: ragScreenshot,
+    alt: "Private RAG Document Assistant interface with Ollama model and retrieval settings",
+    title: "Private RAG Document Assistant",
+    detail: "The local document assistant interface, including the Ollama model selector and retrieval configuration.",
+  },
+];
 
 const FEATURED_PROJECTS: Project[] = [
   {
@@ -78,6 +143,9 @@ const FEATURED_PROJECTS: Project[] = [
     impact: "Built with a MySQL-backed persistence layer for customer records, conversation checkpoints, saved memories and support tickets.",
     technologies: ["Python", "Gemini API", "LangChain", "LangGraph", "MySQL", "SQLAlchemy", "PyMySQL", "Pydantic", "Streamlit", "Pandas"],
     code: "https://github.com/Mhdsafiq/Customer_support_assistant",
+    galleryTitle: "MemoryCare AI — Customer Support Assistant",
+    galleryDescription: "Screenshots from the customer support chat, admin dashboard, ticket escalation and persistent-memory pages.",
+    gallery: CUSTOMER_SUPPORT_GALLERY,
   },
   {
     title: "Private RAG Document Assistant",
@@ -86,6 +154,9 @@ const FEATURED_PROJECTS: Project[] = [
     impact: "Runs locally with Ollama and ChromaDB; it does not require a paid cloud LLM API key.",
     technologies: ["Python", "LangChain", "Ollama", "ChromaDB", "PyPDF", "Streamlit"],
     code: "https://github.com/Mhdsafiq/RAG",
+    galleryTitle: "Private RAG Document Assistant",
+    galleryDescription: "A screenshot of the local RAG application and its Ollama/retrieval configuration.",
+    gallery: RAG_GALLERY,
   },
   {
     title: "CodeCrafter AI — Agent-Based Code Generator",
@@ -239,6 +310,7 @@ function SectionHeading({ eyebrow, title, subtitle }: { eyebrow: string; title: 
 function Portfolio() {
   const [active, setActive] = useState("home");
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [activeProjectGallery, setActiveProjectGallery] = useState<Project | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -253,13 +325,16 @@ function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (!galleryOpen) return;
+    if (!galleryOpen && !activeProjectGallery) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setGalleryOpen(false);
+      if (event.key === "Escape") {
+        setGalleryOpen(false);
+        setActiveProjectGallery(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [galleryOpen]);
+  }, [galleryOpen, activeProjectGallery]);
 
   return (
     <main className="relative min-h-screen overflow-x-clip font-sans text-foreground">
@@ -268,13 +343,17 @@ function Portfolio() {
       <StackRibbon />
       <About />
       <Skills />
-      <Projects onOpenGallery={() => setGalleryOpen(true)} />
+      <Projects onOpenGallery={(project) => {
+        if (project.featured) setGalleryOpen(true);
+        else setActiveProjectGallery(project);
+      }} />
       <Experience />
       <Education />
       <Certifications />
       <Contact />
       <Footer />
       {galleryOpen ? <BlindProjectGallery onClose={() => setGalleryOpen(false)} /> : null}
+      {activeProjectGallery ? <ProjectGalleryModal project={activeProjectGallery} onClose={() => setActiveProjectGallery(null)} /> : null}
     </main>
   );
 }
@@ -499,9 +578,9 @@ function ProjectCard({ project, index, onOpenGallery }: { project: Project; inde
           <a href={project.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-primary">Source code ↗</a>
           {project.extraCode ? <a href={project.extraCode} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition hover:text-primary">Frontend ↗</a> : null}
           {project.live ? <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition hover:text-primary">Live site ↗</a> : null}
-          {project.featured && onOpenGallery ? (
+          {(project.featured || project.gallery) && onOpenGallery ? (
             <button type="button" onClick={onOpenGallery} className="ml-auto rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:brightness-110">
-              View achievements &amp; photos
+              {project.featured ? "View achievements & photos" : `View screenshots (${project.gallery?.length ?? 0})`}
             </button>
           ) : null}
         </div>
@@ -510,13 +589,18 @@ function ProjectCard({ project, index, onOpenGallery }: { project: Project; inde
   );
 }
 
-function Projects({ onOpenGallery }: { onOpenGallery: () => void }) {
+function Projects({ onOpenGallery }: { onOpenGallery: (project: Project) => void }) {
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
       <Reveal><SectionHeading eyebrow="Selected work" title="Projects I have built." subtitle="My main AI/ML and Generative AI projects, followed by two additional website projects." /></Reveal>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {FEATURED_PROJECTS.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} onOpenGallery={project.featured ? onOpenGallery : undefined} />
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            onOpenGallery={project.featured || project.gallery ? () => onOpenGallery(project) : undefined}
+          />
         ))}
       </div>
       <div className="mt-16 border-t border-white/10 pt-10">
@@ -529,6 +613,43 @@ function Projects({ onOpenGallery }: { onOpenGallery: () => void }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectGalleryModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const images = project.gallery ?? [];
+  const title = project.galleryTitle ?? project.title;
+  return (
+    <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/80 p-3 py-8 backdrop-blur-sm sm:p-6" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" className="relative w-full max-w-6xl rounded-3xl border border-white/10 bg-surface p-5 shadow-2xl sm:p-8">
+        <div className="flex items-start justify-between gap-5 border-b border-white/10 pb-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Project screenshots</p>
+            <h2 id="project-gallery-title" className="mt-2 font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{project.galleryDescription}</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close project screenshots" className="shrink-0 rounded-full border border-white/15 px-3 py-2 text-sm text-muted-foreground hover:text-foreground">Close ✕</button>
+        </div>
+        <div className={`grid grid-cols-1 gap-5 py-6 ${images.length > 1 ? "md:grid-cols-2" : ""}`}>
+          {images.map((image) => (
+            <figure key={image.title} className="overflow-hidden rounded-2xl border border-white/10 bg-background/50">
+              <div className="flex min-h-48 items-center justify-center bg-black/20 p-2">
+                <img src={image.src} alt={image.alt} className="max-h-[620px] w-full rounded-lg object-contain" loading="lazy" />
+              </div>
+              <figcaption className="p-4">
+                <h3 className="text-sm font-semibold text-foreground">{image.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{image.detail}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        {project.code ? (
+          <div className="border-t border-white/10 pt-6">
+            <a href={project.code} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110">View source code ↗</a>
+          </div>
+        ) : null}
+      </section>
+    </div>
   );
 }
 
