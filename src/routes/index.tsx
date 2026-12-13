@@ -180,6 +180,12 @@ const CERTIFICATIONS = [
 
 const ACHIEVEMENT_IMAGES = [
   {
+    src: wearablePrototype,
+    alt: "Assistive wearable prototype with ESP32-CAM camera and ultrasonic sensors",
+    title: "Assistive Wearable Prototype",
+    detail: "Hardware prototype featuring the ESP32-CAM camera module and ultrasonic sensing components.",
+  },
+  {
     src: innoGenAward,
     alt: "InnoGen 2K25 Certificate of Excellence showing second prize",
     title: "Second Prize — InnoGen 2K25",
@@ -193,21 +199,15 @@ const ACHIEVEMENT_IMAGES = [
   },
   {
     src: srishtiExhibition,
-    alt: "Project team at the SRISHTI 2025 exhibition booth",
+    alt: "Project team and assistive technology exhibition booth at SRISHTI 2025",
     title: "SRISHTI 2025 Exhibition",
-    detail: "Project team and exhibition setup for the Object Detection & Learning Assistant for Blinds.",
+    detail: "The team presenting the Object Detection & Learning Assistant for Blinds at the SRISHTI 2025 project exhibition.",
   },
   {
     src: projectRecognition,
     alt: "Project team during a project presentation and recognition event",
     title: "Project Presentation",
     detail: "A photograph from the team's project presentation and recognition event.",
-  },
-  {
-    src: wearablePrototype,
-    alt: "Camera and ultrasonic sensor hardware for the assistive wearable prototype",
-    title: "Assistive Wearable Prototype",
-    detail: "Hardware prototype featuring the ESP32-CAM camera module and ultrasonic sensing components.",
   },
 ];
 
